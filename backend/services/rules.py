@@ -18,7 +18,7 @@ def rule_cocoons_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'cocoon_intake',
         "status": status,
         "default_status": '草稿',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": f"本工序当前态={status}；主链={CHAIN}",
     }
 
 def rule_cocoons_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -42,7 +42,7 @@ def rule_cooks_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'cook_batch',
         "status": status,
         "default_status": '试煮',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": f"本工序当前态={status}；主链={CHAIN}",
     }
 
 def rule_cooks_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -66,7 +66,7 @@ def rule_brushings_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'brushing_desk',
         "status": status,
         "default_status": '待索',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": f"本工序当前态={status}；主链={CHAIN}",
     }
 
 def rule_brushings_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -90,7 +90,7 @@ def rule_deniers_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'denier_test',
         "status": status,
         "default_status": '未检',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": f"本工序当前态={status}；主链={CHAIN}",
     }
 
 def rule_deniers_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -114,7 +114,7 @@ def rule_drops_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'drop_end',
         "status": status,
         "default_status": '未清',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": f"本工序当前态={status}；主链={CHAIN}",
     }
 
 def rule_drops_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -138,7 +138,7 @@ def rule_splices_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'splice_desk',
         "status": status,
         "default_status": '待捻',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": f"本工序当前态={status}；主链={CHAIN}",
     }
 
 def rule_splices_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -162,7 +162,7 @@ def rule_reels_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'small_reel',
         "status": status,
         "default_status": '待成',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": f"本工序当前态={status}；主链={CHAIN}",
     }
 
 def rule_reels_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -186,7 +186,7 @@ def rule_tags_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'qc_tag',
         "status": status,
         "default_status": '草稿',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": f"本工序当前态={status}；主链={CHAIN}",
     }
 
 def rule_tags_blockers(row: dict[str, Any] | None = None) -> list[str]:

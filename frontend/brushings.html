@@ -17,16 +17,21 @@
     </header>
     <div id="flash-bar" class="flash hidden"></div>
     <section class="card">
-      <div class="card-head"><h2>在仓数据</h2><button type="button" id="btn-refresh">刷新</button></div>
+      <div class="card-head"><h2>在仓数据（正式索绪主行）</h2><button type="button" id="btn-refresh">刷新</button></div>
       <div id="data-table"></div>
     </section>
+    <section class="card" data-write-only>
+      <h2>已煮批次 · 点登记索绪</h2>
+      <p class="muted">对「已完成/可索」的煮茧锅次登记：同一事务写 brushing_desk 主行与 denier_test 目标边；缺边整笔回滚，同批并发只许一路成功。</p>
+      <div id="cook-register-box" class="cook-register">加载中…</div>
+    </section>
     <section class="card">
-      <h2>本工序写入</h2>
+      <h2>本工序写入（通用写口）</h2>
       <form id="action-form" class="grid-form" data-write-only>
         <label>brush_no<input name="brush_no" type="text" required /></label>
         <label>cook_no<input name="cook_no" type="text" required /></label>
         <label>ends_n<input name="ends_n" type="number" required /></label>
-        <label>status<input name="status" type="text" required /></label>
+        <label>status<input name="status" type="text" required placeholder="正式" /></label>
         <label>note<input name="note" type="text" /></label>
         <button type="submit" data-write-only>提交写入</button>
       </form>
@@ -36,13 +41,18 @@
       <pre id="summary-box" class="mono"></pre>
     </section>
     <section class="card">
-      <h2>联读</h2>
+      <h2>联读 · 索绪→纤度齐套灯</h2>
       <div class="row">
-        <label>引用键<input id="cross-ref" placeholder="批号/引用" /></label>
+        <label>引用键<input id="cross-ref" placeholder="煮茧批号 cook_no / 索绪号 brush_no" /></label>
         <button type="button" id="btn-cross">联读</button>
       </div>
+      <div id="handoff-box" style="margin:10px 0"></div>
       <pre id="cross-out" class="mono"></pre>
       <div id="readiness-box" class="muted" style="margin-top:10px"></div>
+    </section>
+    <section class="card">
+      <h2>索绪拒因（挂索绪详情）</h2>
+      <ul id="reject-box" class="reject-list"><li class="muted">加载中…</li></ul>
     </section>
     <section class="card">
       <h2>阻断队列（只读）</h2>

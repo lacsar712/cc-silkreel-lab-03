@@ -17,14 +17,25 @@
     </header>
     <div id="flash-bar" class="flash hidden"></div>
     <section class="card">
-      <div class="card-head"><h2>在仓数据</h2><button type="button" id="btn-refresh">刷新</button></div>
+      <div class="card-head"><h2>在仓数据（denier_test 目标边/检定记录）</h2><button type="button" id="btn-refresh">刷新</button></div>
       <div id="data-table"></div>
     </section>
     <section class="card">
-      <h2>本工序写入</h2>
+      <h2>按煮茧批读纤度目标（主边联查）</h2>
+      <p class="muted">索绪登记同事务写出的目标边经 brushing_desk ⋈ denier_test 联查；缺边批次此处读不到目标，齐套灯为红。</p>
+      <div class="row">
+        <label>煮茧批号 cook_no<input id="target-cook" placeholder="例如 COOK-WALK-…" /></label>
+        <button type="button" id="btn-target">查该批目标</button>
+      </div>
+      <div id="target-light" style="margin:10px 0"></div>
+      <div id="target-out"></div>
+    </section>
+    <section class="card">
+      <h2>本工序写入（纤度实测）</h2>
       <form id="action-form" class="grid-form" data-write-only>
         <label>denier_no<input name="denier_no" type="text" required /></label>
         <label>brush_no<input name="brush_no" type="text" required /></label>
+        <label>cook_no<input name="cook_no" type="text" placeholder="可选·批次键" /></label>
         <label>denier<input name="denier" type="number" required /></label>
         <label>status<input name="status" type="text" required /></label>
         <label>note<input name="note" type="text" /></label>
@@ -41,6 +52,7 @@
         <label>引用键<input id="cross-ref" placeholder="批号/引用" /></label>
         <button type="button" id="btn-cross">联读</button>
       </div>
+      <div id="handoff-box" style="margin:10px 0"></div>
       <pre id="cross-out" class="mono"></pre>
       <div id="readiness-box" class="muted" style="margin-top:10px"></div>
     </section>

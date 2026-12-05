@@ -19,6 +19,27 @@ def get_item(item_id: int) -> dict[str, Any] | None:
     return dict(r) if r else None
 
 
+def targets_for_cook(cook_no: str, limit: int = 200) -> list[dict[str, Any]]:
+    """按煮茧批次读纤度目标边：denier_test ⋈ brushing_desk 主行联查。
+
+    甲路径下索绪登记同事务写出的边带 ``cook_no``；兼容只经 ``brush_no``
+    关联的历史边。缺边时返回空列表——纤度页不得读到该批的「目标」。
+    """
+    cook_no = (cook_no or "").strip()
+    if not cook_no:
+        return []
+    with connect() as conn:
+        rows = conn.execute(
+            "SELECT d.*, b.cook_no AS main_cook_no, b.status AS brushing_status, "
+            "b.actor AS brushing_actor, b.note AS brushing_note "
+            "FROM denier_test d LEFT JOIN brushing_desk b ON b.brush_no = d.brush_no "
+            "WHERE COALESCE(NULLIF(d.cook_no, ''), b.cook_no) = ? "
+            "ORDER BY d.id DESC LIMIT ?",
+            (cook_no, limit),
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
 def create_item(payload: dict[str, Any], actor: str) -> dict[str, Any]:
     data = dict(payload or {})
     data.setdefault("status", '未检')
@@ -36,7 +57,7 @@ def create_item(payload: dict[str, Any], actor: str) -> dict[str, Any]:
     data["created_at"] = now_iso()
     data["updated_at"] = now_iso()
     data["actor"] = actor or data.get("actor") or "system"
-    cols = ['denier_no', 'brush_no', 'denier', 'status', 'note', 'actor', 'created_at', 'updated_at']
+    cols = ['denier_no', 'brush_no', 'cook_no', 'denier', 'status', 'note', 'actor', 'created_at', 'updated_at']
     values = [data.get(c) for c in cols]
     ph = ", ".join("?" for _ in cols)
     with connect() as conn:

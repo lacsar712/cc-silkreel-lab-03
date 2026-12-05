@@ -32,3 +32,18 @@ body:not(.login-shell){display:grid;grid-template-columns:220px 1fr}
 .side a.active,.side a:hover{background:rgba(143,191,122,.15);color:var(--accent)}
 .brand{display:block;font-weight:700;color:var(--accent);margin-bottom:12px}
 
+/* sr03 索绪主边门闩：齐套灯 / 已煮批次登记行 / 拒因列表 */
+.light{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px;border:1px solid var(--line);white-space:nowrap}
+.light.green{border-color:var(--accent);color:var(--accent);background:rgba(143,191,122,.12)}
+.light.red{border-color:#d08a5a;color:#e8a07a;background:rgba(208,138,90,.14)}
+.cook-register{display:grid;gap:8px}
+.cook-row{display:grid;grid-template-columns:minmax(150px,1.3fr) minmax(90px,.7fr) minmax(90px,.7fr) auto;gap:8px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#00000018}
+.cook-row .cook-no{font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.cook-row input{padding:6px 8px}
+.cook-row button{padding:6px 12px;white-space:nowrap}
+.cook-row button:disabled{opacity:.55;cursor:not-allowed}
+.reject-list{margin:6px 0;padding-left:18px;display:grid;gap:4px}
+.reject-list li{color:#e8a07a;font-size:13px}
+.reject-list .rj-meta{color:var(--muted);font-size:12px;margin-right:6px}
+.target-table td,.target-table th{font-size:12px}
+

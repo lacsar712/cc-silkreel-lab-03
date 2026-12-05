@@ -128,6 +128,38 @@ def handle(method: str, path: str, body: dict | None, cookies: dict, headers: di
         except PermissionError:
             return json_bytes({"error": "未登录"}, 401) + (None, None, None)
         return json_bytes(gate.board()) + (None, None, None)
+    if method == "GET" and path == "/api/gate/handoff":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        return json_bytes(gate.handoff(req.query.get("ref") or req.query.get("batch_no") or "")) + (None, None, None)
+    if method == "GET" and path == "/api/gate/edge-audit":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        return json_bytes(gate.edge_audit()) + (None, None, None)
+    if method == "GET" and path == "/api/brushings/rejections":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        from services import brushings_svc as _brushings_svc
+        try:
+            limit = int(req.query.get("limit") or "50")
+        except (TypeError, ValueError):
+            limit = 50
+        return json_bytes({"items": _brushings_svc.rejections(
+            limit=limit, cook_no=req.query.get("cook_no") or None)}) + (None, None, None)
+    if method == "GET" and path == "/api/deniers/by-cook":
+        try:
+            require_login(req)
+        except PermissionError:
+            return json_bytes({"error": "未登录"}, 401) + (None, None, None)
+        from services import deniers_svc as _deniers_svc
+        return json_bytes({"items": _deniers_svc.targets_for_cook(
+            req.query.get("cook_no") or "")}) + (None, None, None)
 
     from services import API_MAP
     for slug, modname in API_MAP.items():
